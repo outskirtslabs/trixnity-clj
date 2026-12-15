@@ -52,7 +52,7 @@
 
          test:clj
          {:doc     "Run clojure test"
-          :depends [bridge:build]
+          :depends [prep bridge:build]
           :task    (apply clojure "-M:dev:kaocha" *command-line-args*)}
 
          test:kotlin

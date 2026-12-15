@@ -255,7 +255,7 @@
              (on-success {::schemas/input-stream
                           (ByteArrayInputStream. (.getBytes "plain"
                                                             StandardCharsets/UTF_8))
-                          ::schemas/raw          plain-raw})
+                          ::schemas/raw plain-raw})
              (->StubCloseable (atom 0)))
 
            bridge-get-encrypted-media-var
@@ -265,7 +265,7 @@
              (on-success {::schemas/input-stream
                           (ByteArrayInputStream. (.getBytes "secret"
                                                             StandardCharsets/UTF_8))
-                          ::schemas/raw          encrypted-raw})
+                          ::schemas/raw encrypted-raw})
              (->StubCloseable (atom 0)))
 
            bridge-get-thumbnail-var
@@ -276,7 +276,7 @@
              (on-success {::schemas/input-stream
                           (ByteArrayInputStream. (.getBytes "thumb"
                                                             StandardCharsets/UTF_8))
-                          ::schemas/raw          thumb-raw})
+                          ::schemas/raw thumb-raw})
              (->StubCloseable (atom 0)))}
           (fn []
             (let [plain-handle
@@ -394,7 +394,7 @@
            (on-success {::schemas/input-stream
                         (ByteArrayInputStream. (.getBytes "downloaded"
                                                           StandardCharsets/UTF_8))
-                        ::schemas/raw          handle-raw})
+                        ::schemas/raw handle-raw})
            (->StubCloseable (atom 0)))
 
          bridge-temp-file-var
@@ -420,7 +420,7 @@
                             {::schemas/input-stream
                              (ByteArrayInputStream. (.getBytes "ignored"
                                                                StandardCharsets/UTF_8))
-                             ::schemas/raw          handle-raw}))]
+                             ::schemas/raw handle-raw}))]
             (is (= "downloaded" (slurp (:path tmp))))))))
     (is (= [[:get-media :client-handle "mxc://example.org/plain" nil]
             [:temporary-file handle-raw]
@@ -450,7 +450,7 @@
                 {::schemas/input-stream
                  (ByteArrayInputStream. (.getBytes "ignored"
                                                    StandardCharsets/UTF_8))
-                 ::schemas/raw          (Object.)}))))))))
+                 ::schemas/raw (Object.)}))))))))
 
 (deftest media-download-surfaces-validate-before-bridge-test
   (let [get-media-var                  (resolve-var 'ol.trixnity.media 'get-media)

@@ -157,6 +157,7 @@
             devenv.capsules.base
             devenv.capsules.clojure
           ];
+          clojure.jdk = pkgs.${jdk};
           env = [
             {
               name = "JAVA_HOME";
@@ -164,7 +165,6 @@
             }
           ];
           packages = [
-            pkgs.${jdk}
             pkgs.maven
             self.packages.${pkgs.system}.locker
           ];

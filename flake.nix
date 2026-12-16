@@ -43,7 +43,7 @@
             clojureLocker = clj-helpers.lib.mkLockfile {
               inherit pkgs;
               jdk = pkgs.${jdk};
-              src = ./.;
+              src = pkgs.lib.cleanSource ./.;
               lockfile = "./deps-lock.json";
             };
           in
@@ -53,7 +53,8 @@
             export GITLIBS="$HOME/.gitlibs"
             ${clojure}/bin/clojure -Srepro -X:deps prep
             ${clojure}/bin/clojure -Srepro -P -M:dev:kaocha
-            ${clojure}/bin/clojure -Srepro -P -T:build jar
+            # Run create-basis inside the jar task so its dependencies are locked too.
+            ${clojure}/bin/clojure -Srepro -T:build jar
           '';
         default =
         pkgs:
@@ -72,7 +73,7 @@
             src = ./.;
             mvnJdk = pkgs.${jdk};
             buildOffline = true;
-            mvnHash = "sha256-gEfefs/Dsyh/o9wYkpI6XB28udMNvwvqFwSRde94Ec0=";
+            mvnHash = "sha256-KQuZoQVtT7Eh7hlBJGQy9S3pMmwyzBHCJLSMfB5mC0s=";
             manualMvnArtifacts = [
               "org.jetbrains:annotations:13.0:jar"
               "org.apache.maven.surefire:surefire-junit-platform:3.5.5:jar"
